@@ -1,0 +1,456 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bilan de positionnement - Terminale spécialité mathématiques</title>
+<style>
+:root {
+  --blue: #244b80;
+  --light: #edf3fa;
+  --green: #23834d;
+  --red: #bd4141;
+  --text: #263445;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f5f9;
+  color: var(--text);
+  line-height: 1.6;
+}
+header {
+  background: var(--blue);
+  color: white;
+  text-align: center;
+  padding: 35px 18px;
+}
+header h1 { margin: 0 0 10px; }
+.container {
+  max-width: 900px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+.card {
+  background: white;
+  padding: 25px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+h2 { color: var(--blue); }
+input[type="text"], input[type="number"] {
+  padding: 11px;
+  border: 1px solid #ccd5e0;
+  border-radius: 6px;
+  width: 100%;
+  max-width: 350px;
+  font-size: 16px;
+}
+.question {
+  padding: 18px 0;
+  border-bottom: 1px solid #e4e9ef;
+}
+.question:last-child { border: none; }
+.question h3 { font-size: 17px; }
+.option {
+  display: block;
+  padding: 8px;
+  margin: 5px 0;
+  background: #f5f7fa;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.option:hover { background: #e8eff8; }
+.option input { margin-right: 9px; }
+button {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 22px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 7px 5px 7px 0;
+}
+button:hover { opacity: .88; }
+.secondary { background: #596777; }
+#result { display: none; }
+.score {
+  font-size: 34px;
+  font-weight: bold;
+  color: var(--blue);
+  text-align: center;
+}
+.domain {
+  padding: 12px;
+  margin: 10px 0;
+  background: var(--light);
+  border-radius: 7px;
+}
+.correct { color: var(--green); font-weight: bold; }
+.incorrect { color: var(--red); font-weight: bold; }
+.explanation {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #536273;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #697789;
+}
+@media print {
+  body { background: white; }
+  header { background: white; color: black; }
+  button, .no-print { display: none !important; }
+  .card { box-shadow: none; border: 1px solid #ddd; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bilan de positionnement</h1>
+  <h2 style="color:white">Terminale – Spécialité mathématiques</h2>
+  <p>Évaluer ses acquis et identifier ses besoins de progression</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+  <h2>Présentation du bilan</h2>
+  <p>
+    Ce test permet de faire le point sur les connaissances
+    et les compétences mathématiques nécessaires en Terminale.
+    Il comporte 10 questions réparties en cinq domaines.
+  </p>
+  <p><strong>Durée indicative :</strong> 30 à 40 minutes.</p>
+  <p><strong>Barème :</strong> 2 points par question, soit 20 points.</p>
+  <p><strong>Consigne :</strong> Répondez à toutes les questions,
+  puis cliquez sur « Corriger mon bilan ».</p>
+
+  <label for="student"><strong>Nom et prénom :</strong></label><br>
+  <input type="text" id="student" placeholder="Votre nom et prénom">
+  <br><br>
+  <label for="group"><strong>Classe :</strong></label><br>
+  <input type="text" id="group" placeholder="Exemple : Terminale A">
+</section>
+
+<form id="quiz">
+  <section class="card">
+    <h2>Partie 1 – Analyse</h2>
+
+    <div class="question">
+      <h3>Question 1. Limites de fonctions</h3>
+      <p>Quelle est la limite de f(x) = (3x² + 1)/(x² - 2) lorsque x tend vers +∞ ?</p>
+      <label class="option"><input type="radio" name="q0" value="0"> 0</label>
+      <label class="option"><input type="radio" name="q0" value="1"> 3</label>
+      <label class="option"><input type="radio" name="q0" value="2"> +∞</label>
+      <label class="option"><input type="radio" name="q0" value="3"> 1</label>
+    </div>
+
+    <div class="question">
+      <h3>Question 2. Dérivation</h3>
+      <p>Quelle est la dérivée de f(x) = x³ - 4x + 2 ?</p>
+      <label class="option"><input type="radio" name="q1" value="0"> 3x² - 4</label>
+      <label class="option"><input type="radio" name="q1" value="1"> 3x - 4</label>
+      <label class="option"><input type="radio" name="q1" value="2"> x² - 4</label>
+      <label class="option"><input type="radio" name="q1" value="3"> 3x² + 2</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Partie 2 – Suites numériques</h2>
+
+    <div class="question">
+      <h3>Question 3. Suites géométriques</h3>
+      <p>Une suite géométrique a pour premier terme 2 et pour raison 3.
+      Quelle est sa valeur au rang 4 si le premier terme est u₀ ?</p>
+      <label class="option"><input type="radio" name="q2" value="0"> 18</label>
+      <label class="option"><input type="radio" name="q2" value="1"> 54</label>
+      <label class="option"><input type="radio" name="q2" value="2"> 162</label>
+      <label class="option"><input type="radio" name="q2" value="3"> 24</label>
+    </div>
+
+    <div class="question">
+      <h3>Question 4. Suites et convergence</h3>
+      <p>Une suite géométrique de raison q vérifie |q| inférieur à 1.
+      Que peut-on affirmer ?</p>
+      <label class="option"><input type="radio" name="q3" value="0"> Elle tend vers +∞.</label>
+      <label class="option"><input type="radio" name="q3" value="1"> Elle converge vers 0.</label>
+      <label class="option"><input type="radio" name="q3" value="2"> Elle est toujours constante.</label>
+      <label class="option"><input type="radio" name="q3" value="3"> Elle est toujours croissante.</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Partie 3 – Probabilités</h2>
+
+    <div class="question">
+      <h3>Question 5. Probabilités conditionnelles</h3>
+      <p>On sait que P(A) = 0,5 et P(B sachant A) = 0,4.
+      Quelle est P(A inter B) ?</p>
+      <label class="option"><input type="radio" name="q4" value="0"> 0,9</label>
+      <label class="option"><input type="radio" name="q4" value="1"> 0,2</label>
+      <label class="option"><input type="radio" name="q4" value="2"> 0,4</label>
+      <label class="option"><input type="radio" name="q4" value="3"> 0,1</label>
+    </div>
+
+    <div class="question">
+      <h3>Question 6. Loi binomiale</h3>
+      <p>Une variable aléatoire X suit une loi binomiale B(10 ; 0,2).
+      Quelle est son espérance ?</p>
+      <label class="option"><input type="radio" name="q5" value="0"> 10</label>
+      <label class="option"><input type="radio" name="q5" value="1"> 0,2</label>
+      <label class="option"><input type="radio" name="q5" value="2"> 2</label>
+      <label class="option"><input type="radio" name="q5" value="3"> 5</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Partie 4 – Fonctions exponentielle et logarithme</h2>
+
+    <div class="question">
+      <h3>Question 7. Fonction exponentielle</h3>
+      <p>Quelle est la dérivée de f(x) = e<sup>2x</sup> ?</p>
+      <label class="option"><input type="radio" name="q6" value="0"> e<sup>2x</sup></label>
+      <label class="option"><input type="radio" name="q6" value="1"> 2e<sup>2x</sup></label>
+      <label class="option"><input type="radio" name="q6" value="2"> 2x e<sup>2x</sup></label>
+      <label class="option"><input type="radio" name="q6" value="3"> e<sup>x</sup></label>
+    </div>
+
+    <div class="question">
+      <h3>Question 8. Logarithme népérien</h3>
+      <p>Quelle est la valeur de ln(e³) ?</p>
+      <label class="option"><input type="radio" name="q7" value="0"> e³</label>
+      <label class="option"><input type="radio" name="q7" value="1"> 1/3</label>
+      <label class="option"><input type="radio" name="q7" value="2"> 3</label>
+      <label class="option"><input type="radio" name="q7" value="3"> 0</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Partie 5 – Géométrie et calcul</h2>
+
+    <div class="question">
+      <h3>Question 9. Géométrie dans l'espace</h3>
+      <p>Dans un repère orthonormé de l'espace, quelle est la norme
+      du vecteur u(2 ; 3 ; 6) ?</p>
+      <label class="option"><input type="radio" name="q8" value="0"> 7</label>
+      <label class="option"><input type="radio" name="q8" value="1"> 11</label>
+      <label class="option"><input type="radio" name="q8" value="2"> 49</label>
+      <label class="option"><input type="radio" name="q8" value="3"> 6</label>
+    </div>
+
+    <div class="question">
+      <h3>Question 10. Calcul intégral</h3>
+      <p>Calculer l'intégrale de 0 à 2 de la fonction f(x) = 2x.</p>
+      <label class="option"><input type="radio" name="q9" value="0"> 2</label>
+      <label class="option"><input type="radio" name="q9" value="1"> 4</label>
+      <label class="option"><input type="radio" name="q9" value="2"> 8</label>
+      <label class="option"><input type="radio" name="q9" value="3"> 1</label>
+    </div>
+  </section>
+
+  <section class="card no-print">
+    <h2>Terminer le bilan</h2>
+    <p>Vérifiez vos réponses avant de lancer la correction.</p>
+    <button type="button" onclick="correctQuiz()">Corriger mon bilan</button>
+    <button type="reset" class="secondary" onclick="resetResult()">Recommencer</button>
+  </section>
+</form>
+
+<section class="card" id="result">
+  <h2>Résultats du positionnement</h2>
+  <p id="studentResult"></p>
+  <div class="score" id="score"></div>
+  <p id="appreciation" style="text-align:center"></p>
+
+  <h3>Résultats par domaine</h3>
+  <div id="domains"></div>
+
+  <h3>Correction détaillée</h3>
+  <div id="corrections"></div>
+
+  <h3>Conseils de progression</h3>
+  <div id="advice"></div>
+
+  <button onclick="window.print()" class="no-print">Imprimer / Enregistrer en PDF</button>
+  <button onclick="resetResult()" class="secondary no-print">Recommencer</button>
+</section>
+
+</main>
+
+<footer>
+  Bilan de positionnement – Terminale spécialité mathématiques
+  <br>Outil pédagogique de diagnostic – À adapter aux objectifs de la classe.
+</footer>
+
+<script>
+const questions = [
+{
+ domain:"Analyse",
+ answer:1,
+ explanation:"On divise les numérateurs et dénominateurs par x². Les termes de plus bas degré tendent vers zéro. La limite est 3."
+},
+{
+ domain:"Analyse",
+ answer:0,
+ explanation:"La dérivée de x³ est 3x², celle de -4x est -4 et celle de la constante 2 est nulle."
+},
+{
+ domain:"Suites",
+ answer:2,
+ explanation:"u₄ = u₀ × q⁴ = 2 × 3⁴ = 162."
+},
+{
+ domain:"Suites",
+ answer:1,
+ explanation:"Une suite géométrique de raison q telle que |q| < 1 converge vers zéro."
+},
+{
+ domain:"Probabilités",
+ answer:1,
+ explanation:"P(A inter B) = P(A) × P(B sachant A) = 0,5 × 0,4 = 0,2."
+},
+{
+ domain:"Probabilités",
+ answer:2,
+ explanation:"L'espérance d'une loi binomiale B(n ; p) vaut n × p, donc 10 × 0,2 = 2."
+},
+{
+ domain:"Exponentielle et logarithme",
+ answer:1,
+ explanation:"On utilise la dérivation d'une fonction composée : (e^(u(x)))' = u'(x)e^(u(x)). Ici u'(x) = 2."
+},
+{
+ domain:"Exponentielle et logarithme",
+ answer:2,
+ explanation:"Le logarithme népérien et l'exponentielle sont des fonctions réciproques : ln(e³) = 3."
+},
+{
+ domain:"Géométrie",
+ answer:0,
+ explanation:"La norme vaut √(2² + 3² + 6²) = √49 = 7."
+},
+{
+ domain:"Géométrie",
+ answer:1,
+ explanation:"Une primitive de 2x est x². L'intégrale vaut 2² - 0² = 4."
+}
+];
+
+const choices = [
+["0","3"," +∞","1"],
+["3x² - 4","3x - 4","x² - 4","3x² + 2"],
+["18","54","162","24"],
+["+∞","0","Constante","Croissante"],
+["0,9","0,2","0,4","0,1"],
+["10","0,2","2","5"],
+["e²ˣ","2e²ˣ","2xe²ˣ","eˣ"],
+["e³","1/3","3","0"],
+["7","11","49","6"],
+["2","4","8","1"]
+];
+
+function correctQuiz() {
+  let total = 0;
+  let domains = {};
+  let correctionHTML = "";
+
+  questions.forEach((q, i) => {
+    const selected = document.querySelector(
+      'input[name="q' + i + '"]:checked'
+    );
+
+    const ok = selected && Number(selected.value) === q.answer;
+
+    if (ok) total += 2;
+
+    if (!domains[q.domain]) domains[q.domain] = {score:0, total:0};
+    domains[q.domain].total += 2;
+    if (ok) domains[q.domain].score += 2;
+
+    correctionHTML += `
+      <div class="domain">
+        <strong>Question ${i+1} – ${q.domain}</strong><br>
+        <span class="${ok ? 'correct' : 'incorrect'}">
+          ${ok ? 'Bonne réponse (+2 points)' :
+          'Réponse incorrecte ou absente (0 point)'}
+        </span><br>
+        Réponse attendue : <strong>${choices[i][q.answer].trim()}</strong>
+        <div class="explanation">${q.explanation}</div>
+      </div>
+    `;
+  });
+
+  document.getElementById("studentResult").innerHTML =
+    "<strong>Élève :</strong> " +
+    (escapeHTML(document.getElementById("student").value) || "Non renseigné") +
+    " – <strong>Classe :</strong> " +
+    (escapeHTML(document.getElementById("group").value) || "Non renseignée");
+
+  document.getElementById("score").textContent =
+    total + " / 20";
+
+  let appreciation = "";
+  if (total >= 16) appreciation = "Très bonne maîtrise des notions évaluées.";
+  else if (total >= 12) appreciation = "Ensemble satisfaisant. Quelques points sont à consolider.";
+  else if (total >= 8) appreciation = "Des acquis sont présents, mais plusieurs notions nécessitent un travail de consolidation.";
+  else appreciation = "Les notions fondamentales sont à retravailler en priorité.";
+
+  document.getElementById("appreciation").textContent = appreciation;
+
+  let domainHTML = "";
+  let adviceHTML = "";
+
+  for (const [name, data] of Object.entries(domains)) {
+    domainHTML += `
+      <div class="domain">
+        <strong>${name}</strong> : ${data.score} / ${data.total}
+      </div>
+    `;
+
+    if (data.score < data.total) {
+      adviceHTML += `<li>Revoir les notions du domaine : <strong>${name}</strong>.</li>`;
+    }
+  }
+
+  if (!adviceHTML) {
+    adviceHTML = "<p>Excellent résultat ! Poursuivez l'entraînement avec des exercices plus approfondis.</p>";
+  } else {
+    adviceHTML = "<ul>" + adviceHTML + "</ul>";
+  }
+
+  document.getElementById("domains").innerHTML = domainHTML;
+  document.getElementById("corrections").innerHTML = correctionHTML;
+  document.getElementById("advice").innerHTML = adviceHTML;
+
+  const result = document.getElementById("result");
+  result.style.display = "block";
+  result.scrollIntoView({behavior:"smooth"});
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#039;"
+  })[char]);
+}
+
+function resetResult() {
+  document.getElementById("result").style.display = "none";
+  document.getElementById("corrections").innerHTML = "";
+  document.getElementById("score").textContent = "";
+  document.getElementById("domains").innerHTML = "";
+  document.getElementById("advice").innerHTML = "";
+  document.getElementById("quiz").reset();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
